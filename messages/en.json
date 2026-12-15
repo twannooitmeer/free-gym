@@ -218,7 +218,8 @@
   "footer": {
     "rights": "All rights reserved",
     "terms": "Terms",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "analytics": "Visits are counted with self-hosted Umami, without cookies and without storing anything in your browser; your IP address is used once for country, region and city and not stored, and nothing goes to third parties."
   },
   "registration": {
     "back": "My account",

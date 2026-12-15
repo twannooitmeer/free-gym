@@ -171,6 +171,23 @@ others out. The admin (`admin@example.test`) uses `SEED_ADMIN_PASSWORD`.
 Run the same command nightly from a host timer to reset the demo; it
 refuses to run without `DEMO_MODE=1`, because it deletes everything.
 
+## Visitor analytics
+
+Off by default; a deployment without these variables is unchanged. To count
+visits with a self-hosted [Umami](https://umami.is), set in `.env`:
+
+- `ANALYTICS_WEBSITE_ID`: the Umami website id (a UUID). Setting it loads
+  the tracker and shows a short note in the footer.
+- `ANALYTICS_DOMAIN`: the host that may count, e.g. `book.example.com`
+  (becomes `data-domains`, so other hosts, such as localhost, do not count).
+
+Both are read at runtime, so one image serves every deployment. The tracker
+is first-party: the page loads `/stats.js` and it posts to `/api/stats` on
+your own domain, so your reverse proxy must forward exactly those two paths
+to Umami. An invalid value loads nothing and logs one warning. Events
+(`signup`, `class-booked`, `language-switch`) carry only fixed values, never
+anything typed.
+
 ## Development
 
 Requirements: Node 24, pnpm 11 (`corepack enable`), Docker.

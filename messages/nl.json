@@ -218,7 +218,8 @@
   "footer": {
     "rights": "Alle rechten voorbehouden",
     "terms": "Algemene voorwaarden",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "analytics": "Bezoeken worden geteld met zelf gehoste Umami, zonder cookies en zonder iets in je browser op te slaan; je IP-adres wordt eenmalig gebruikt voor land, regio en stad en niet opgeslagen, en er gaat niets naar derden."
   },
   "registration": {
     "back": "Mijn account",
