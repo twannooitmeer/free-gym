@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 
+import { AnalyticsNote } from '@/components/AnalyticsNote'
 import { getGymProfile } from '@/lib/gymProfile'
 
 export async function SiteFooter() {
@@ -25,6 +26,7 @@ export async function SiteFooter() {
             )}
           </div>
         )}
+        <AnalyticsNote />
       </div>
     </footer>
   )

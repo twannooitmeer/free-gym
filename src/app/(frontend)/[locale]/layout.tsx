@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import React from 'react'
 
+import { AnalyticsScript } from '@/components/AnalyticsScript'
 import { DemoNotice } from '@/components/DemoNotice'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
@@ -48,6 +49,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="bg-[color:var(--color-bg)] text-[color:var(--color-text)]">
       <head>
+        <AnalyticsScript />
         {/* bunny.net fonts mirror Google Fonts without calling Google. */}
         <link rel="preconnect" href="https://fonts.bunny.net" crossOrigin="" />
         <link

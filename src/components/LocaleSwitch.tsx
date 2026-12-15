@@ -5,6 +5,7 @@ import { useTransition } from 'react'
 
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
+import { track } from '@/lib/track'
 
 /**
  * Compact two-letter language switch. Preserves the current path when toggling.
@@ -22,6 +23,7 @@ export function LocaleSwitch() {
 
   const onSelect = (next: string) => {
     if (next === current) return
+    track('language-switch', { to: next })
     startTransition(() => {
       router.replace(pathname, { locale: next as 'nl' | 'en' })
     })

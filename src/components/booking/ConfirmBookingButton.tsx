@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react'
 
 import { confirmBooking } from '@/app/actions/confirmBooking'
 import { useRouter } from '@/i18n/navigation'
+import { track } from '@/lib/track'
 
 type Props = {
   sessionId: number | string
@@ -44,6 +45,7 @@ export function ConfirmBookingButton({ sessionId, requiresPayment }: Props) {
         setError(tErr(key))
         return
       }
+      track('class-booked', { payment: requiresPayment ? 'pay-at-desk' : 'included' })
       router.push(`/me/bookings/${res.bookingId}`)
       router.refresh()
     })

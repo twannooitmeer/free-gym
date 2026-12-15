@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react'
 
 import { signupCustomer } from '@/app/actions/signupCustomer'
 import { useRouter } from '@/i18n/navigation'
+import { track } from '@/lib/track'
 
 type Props = {
   /** Locale-relative path to land on after signup + auto-sign-in. */
@@ -41,6 +42,8 @@ export function SignupForm({ next }: Props) {
         setError(tErr(key))
         return
       }
+
+      track('signup', { locale })
 
       // signupCustomer signs the new account in. If that step failed, send
       // them to the login page instead.
